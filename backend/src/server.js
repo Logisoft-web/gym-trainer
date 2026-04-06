@@ -12,7 +12,7 @@ import mealRoutes from './routes/mealRoutes.js';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5006;
+const PORT = process.env.PORT || 5007;
 
 app.use(helmet());
 app.use(express.json());

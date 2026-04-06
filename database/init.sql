@@ -2,7 +2,6 @@
 -- GYM TRAINER — Schema de Base de Datos
 -- ============================================================
 
--- Extensiones
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 -- ============================================================
@@ -13,7 +12,6 @@ CREATE TABLE IF NOT EXISTS gyms (
   name VARCHAR(150) NOT NULL,
   address TEXT,
   phone VARCHAR(30),
-  email VARCHAR(120),
   logo_url TEXT,
   is_active BOOLEAN DEFAULT TRUE,
   created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -21,13 +19,13 @@ CREATE TABLE IF NOT EXISTS gyms (
 );
 
 -- ============================================================
--- TABLA: users (superadmin, gym_admin, trainer, client)
+-- TABLA: users
 -- ============================================================
 CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   gym_id UUID REFERENCES gyms(id) ON DELETE SET NULL,
   name VARCHAR(150) NOT NULL,
-  email VARCHAR(120) UNIQUE NOT NULL,
+  username VARCHAR(80) UNIQUE NOT NULL,
   password VARCHAR(255) NOT NULL,
   role VARCHAR(20) NOT NULL CHECK (role IN ('superadmin','gym_admin','trainer','client')),
   avatar_url TEXT,
@@ -37,7 +35,7 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 -- ============================================================
--- TABLA: client_metrics (perfil físico del cliente)
+-- TABLA: client_metrics
 -- ============================================================
 CREATE TABLE IF NOT EXISTS client_metrics (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -46,9 +44,8 @@ CREATE TABLE IF NOT EXISTS client_metrics (
   height_cm NUMERIC(5,2) NOT NULL,
   age INTEGER NOT NULL,
   gender VARCHAR(10) CHECK (gender IN ('male','female')),
-  activity_level NUMERIC(3,2) DEFAULT 1.55, -- 1.2 sedentario → 1.9 muy activo
+  activity_level NUMERIC(3,2) DEFAULT 1.55,
   goal VARCHAR(20) CHECK (goal IN ('lose_fat','gain_muscle','maintain')),
-  -- Calculados automáticamente
   bmi NUMERIC(5,2),
   bmi_category VARCHAR(30),
   bmr NUMERIC(8,2),
@@ -62,7 +59,7 @@ CREATE TABLE IF NOT EXISTS client_metrics (
 );
 
 -- ============================================================
--- TABLA: workouts (rutinas)
+-- TABLA: workouts
 -- ============================================================
 CREATE TABLE IF NOT EXISTS workouts (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -78,7 +75,7 @@ CREATE TABLE IF NOT EXISTS workouts (
 );
 
 -- ============================================================
--- TABLA: workout_days (días de la rutina)
+-- TABLA: workout_days
 -- ============================================================
 CREATE TABLE IF NOT EXISTS workout_days (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -89,7 +86,7 @@ CREATE TABLE IF NOT EXISTS workout_days (
 );
 
 -- ============================================================
--- TABLA: exercises (ejercicios dentro de un día)
+-- TABLA: exercises
 -- ============================================================
 CREATE TABLE IF NOT EXISTS exercises (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -104,7 +101,7 @@ CREATE TABLE IF NOT EXISTS exercises (
 );
 
 -- ============================================================
--- TABLA: one_rm_logs (registro de 1RM)
+-- TABLA: one_rm_logs
 -- ============================================================
 CREATE TABLE IF NOT EXISTS one_rm_logs (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -112,12 +109,12 @@ CREATE TABLE IF NOT EXISTS one_rm_logs (
   exercise_name VARCHAR(150) NOT NULL,
   weight_kg NUMERIC(6,2) NOT NULL,
   reps INTEGER NOT NULL,
-  one_rm NUMERIC(7,2) NOT NULL, -- calculado con Brzycki
+  one_rm NUMERIC(7,2) NOT NULL,
   logged_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 -- ============================================================
--- TABLA: meal_plans (planes alimenticios)
+-- TABLA: meal_plans
 -- ============================================================
 CREATE TABLE IF NOT EXISTS meal_plans (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -135,7 +132,7 @@ CREATE TABLE IF NOT EXISTS meal_plans (
 );
 
 -- ============================================================
--- TABLA: meal_logs (diario nutricional del cliente)
+-- TABLA: meal_logs
 -- ============================================================
 CREATE TABLE IF NOT EXISTS meal_logs (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -151,7 +148,7 @@ CREATE TABLE IF NOT EXISTS meal_logs (
 );
 
 -- ============================================================
--- TABLA: progress_photos (fotos de progreso)
+-- TABLA: progress_photos
 -- ============================================================
 CREATE TABLE IF NOT EXISTS progress_photos (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -166,21 +163,11 @@ CREATE TABLE IF NOT EXISTS progress_photos (
 -- ============================================================
 -- ÍNDICES
 -- ============================================================
-CREATE INDEX IF NOT EXISTS idx_users_gym ON users(gym_id);
-CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
-CREATE INDEX IF NOT EXISTS idx_metrics_user ON client_metrics(user_id);
+CREATE INDEX IF NOT EXISTS idx_users_gym      ON users(gym_id);
+CREATE INDEX IF NOT EXISTS idx_users_role     ON users(role);
+CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
+CREATE INDEX IF NOT EXISTS idx_metrics_user   ON client_metrics(user_id);
 CREATE INDEX IF NOT EXISTS idx_workouts_assigned ON workouts(assigned_to);
 CREATE INDEX IF NOT EXISTS idx_meal_logs_user ON meal_logs(user_id);
 CREATE INDEX IF NOT EXISTS idx_meal_logs_date ON meal_logs(logged_at);
 CREATE INDEX IF NOT EXISTS idx_progress_photos_user ON progress_photos(user_id);
-
--- ============================================================
--- SUPERADMIN por defecto
--- ============================================================
-INSERT INTO users (name, email, password, role)
-VALUES (
-  'Super Admin',
-  'superadmin@gymtrainer.com',
-  '$2b$10$rOzJqQZQZQZQZQZQZQZQZuKQZQZQZQZQZQZQZQZQZQZQZQZQZQZQa', -- placeholder, se reemplaza con script
-  'superadmin'
-) ON CONFLICT (email) DO NOTHING;

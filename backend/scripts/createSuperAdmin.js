@@ -12,15 +12,15 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD || 'admin123',
 });
 
-const email = 'superadmin@gymtrainer.com';
+const username = 'superadmin';
 const password = 'D4n3r&2026*.';
 
 const hash = await bcrypt.hash(password, 10);
 await pool.query(
-  `INSERT INTO users (name, email, password, role)
+  `INSERT INTO users (name, username, password, role)
    VALUES ('Super Admin', $1, $2, 'superadmin')
-   ON CONFLICT (email) DO UPDATE SET password = $2`,
-  [email, hash]
+   ON CONFLICT (username) DO UPDATE SET password = $2`,
+  [username, hash]
 );
-console.log(`✅ SuperAdmin creado: ${email} / ${password}`);
+console.log(`✅ SuperAdmin creado: ${username} / ${password}`);
 await pool.end();

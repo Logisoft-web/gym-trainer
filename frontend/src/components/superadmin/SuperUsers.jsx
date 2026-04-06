@@ -7,7 +7,7 @@ export default function SuperUsers() {
   const [selectedGym, setSelectedGym] = useState('');
   const [users, setUsers] = useState([]);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'gym_admin', gym_id: '' });
+  const [form, setForm] = useState({ name: '', username: '', password: '', role: 'gym_admin', gym_id: '' });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => { gymAPI.getGyms().then(({ data }) => setGyms(data)).catch(() => {}); }, []);
@@ -55,7 +55,7 @@ export default function SuperUsers() {
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div><label className="label">Nombre *</label><input className="input" required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} /></div>
-              <div><label className="label">Email *</label><input type="email" className="input" required value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} /></div>
+              <div><label className="label">Usuario *</label><input className="input" required value={form.username} onChange={e => setForm(f => ({ ...f, username: e.target.value }))} /></div>
               <div><label className="label">Contraseña *</label><input type="password" className="input" required value={form.password} onChange={e => setForm(f => ({ ...f, password: e.target.value }))} /></div>
               <div><label className="label">Rol</label>
                 <select className="input" value={form.role} onChange={e => setForm(f => ({ ...f, role: e.target.value }))}>
@@ -92,7 +92,7 @@ export default function SuperUsers() {
                     <span className="text-white text-sm font-medium">{u.name}</span>
                     <span className={`badge ${ROLE_COLORS[u.role] || 'bg-dark-600 text-white/40'}`}>{u.role}</span>
                   </div>
-                  <div className="text-white/30 text-xs font-mono">{u.email}</div>
+                  <div className="text-white/30 text-xs font-mono">{u.username}</div>
                 </div>
                 <span className={`badge ${u.is_active ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'}`}>
                   {u.is_active ? 'Activo' : 'Inactivo'}

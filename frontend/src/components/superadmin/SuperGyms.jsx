@@ -5,7 +5,7 @@ import { gymAPI } from '../../services/api.js';
 export default function SuperGyms() {
   const [gyms, setGyms] = useState([]);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ name: '', address: '', phone: '', email: '' });
+  const [form, setForm] = useState({ name: '', address: '', phone: '' });
   const [loading, setLoading] = useState(false);
 
   const fetch = () => gymAPI.getGyms().then(({ data }) => setGyms(data)).catch(() => {});
@@ -14,7 +14,7 @@ export default function SuperGyms() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    try { await gymAPI.createGym(form); setShowForm(false); setForm({ name: '', address: '', phone: '', email: '' }); fetch(); }
+    try { await gymAPI.createGym(form); setShowForm(false); setForm({ name: '', address: '', phone: '' }); fetch(); }
     catch (err) { alert(err.response?.data?.message || 'Error'); }
     finally { setLoading(false); }
   };
@@ -40,7 +40,6 @@ export default function SuperGyms() {
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div className="col-span-2"><label className="label">Nombre *</label><input className="input" required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} /></div>
-              <div><label className="label">Email</label><input type="email" className="input" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} /></div>
               <div><label className="label">Teléfono</label><input className="input" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} /></div>
               <div className="col-span-2"><label className="label">Dirección</label><input className="input" value={form.address} onChange={e => setForm(f => ({ ...f, address: e.target.value }))} /></div>
             </div>

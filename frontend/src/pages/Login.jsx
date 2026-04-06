@@ -6,7 +6,7 @@ import { Dumbbell, Eye, EyeOff, Zap } from 'lucide-react';
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ username: '', password: '' });
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -16,7 +16,7 @@ export default function Login() {
     setError('');
     setLoading(true);
     try {
-      const user = await login(form.email, form.password);
+      const user = await login(form.username, form.password);
       if (user.role === 'superadmin') navigate('/superadmin');
       else if (user.role === 'gym_admin' || user.role === 'trainer') navigate('/gym');
       else navigate('/dashboard');
@@ -98,13 +98,13 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="label">Correo electrónico</label>
+              <label className="label">Usuario</label>
               <input
-                type="email"
+                type="text"
                 className="input"
-                placeholder="tu@email.com"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="superadmin"
+                value={form.username}
+                onChange={(e) => setForm({ ...form, username: e.target.value })}
                 required
               />
             </div>

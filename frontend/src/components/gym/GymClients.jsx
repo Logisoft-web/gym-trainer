@@ -12,7 +12,7 @@ export default function GymClients() {
   const [showForm, setShowForm] = useState(false);
   const [selected, setSelected] = useState(null);
   const [clientMetrics, setClientMetrics] = useState(null);
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'client' });
+  const [form, setForm] = useState({ name: '', username: '', password: '', role: 'client' });
   const [loading, setLoading] = useState(false);
 
   const fetchClients = () => {
@@ -29,7 +29,7 @@ export default function GymClients() {
     try {
       await gymAPI.createUser({ ...form, role: 'client' });
       setShowForm(false);
-      setForm({ name: '', email: '', password: '', role: 'client' });
+      setForm({ name: '', username: '', password: '', role: 'client' });
       fetchClients();
     } catch (err) { alert(err.response?.data?.message || 'Error'); }
     finally { setLoading(false); }
@@ -65,7 +65,7 @@ export default function GymClients() {
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div><label className="label">Nombre *</label><input className="input" required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} /></div>
-              <div><label className="label">Email *</label><input type="email" className="input" required value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} /></div>
+              <div><label className="label">Usuario *</label><input className="input" required value={form.username} onChange={e => setForm(f => ({ ...f, username: e.target.value }))} /></div>
               <div className="col-span-2"><label className="label">Contraseña *</label><input type="password" className="input" required value={form.password} onChange={e => setForm(f => ({ ...f, password: e.target.value }))} /></div>
             </div>
             <div className="flex gap-2">
@@ -86,7 +86,7 @@ export default function GymClients() {
               </div>
               <div>
                 <div className="text-white font-semibold">{selected.name}</div>
-                <div className="text-white/30 text-xs font-mono">{selected.email}</div>
+                <div className="text-white/30 text-xs font-mono">{selected.username}</div>
               </div>
             </div>
             <button onClick={() => setSelected(null)} className="text-white/30 hover:text-white"><X size={16} /></button>
@@ -119,7 +119,7 @@ export default function GymClients() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-white text-sm font-medium">{c.name}</div>
-                <div className="text-white/30 text-xs font-mono">{c.email}</div>
+                <div className="text-white/30 text-xs font-mono">{c.username}</div>
               </div>
               <div className="flex items-center gap-2">
                 {c.bmi && <span className="tag bg-brand-500/10 text-brand-400 hidden sm:inline">IMC {c.bmi}</span>}

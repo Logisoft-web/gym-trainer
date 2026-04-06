@@ -21,8 +21,8 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  const login = async (email, password) => {
-    const { data } = await authAPI.login({ email, password });
+  const login = async (username, password) => {
+    const { data } = await authAPI.login({ username, password });
     localStorage.setItem('gt_token', data.token);
     localStorage.setItem('gt_user', JSON.stringify(data.user));
     setUser(data.user);

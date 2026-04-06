@@ -48,7 +48,7 @@ export default function GymHome() {
                 </div>
                 <div>
                   <div className="text-white text-sm font-medium">{c.name}</div>
-                  <div className="text-white/30 text-xs font-mono">{c.email}</div>
+                  <div className="text-white/30 text-xs font-mono">{c.username}</div>
                 </div>
               </div>
               <div className="flex items-center gap-2">

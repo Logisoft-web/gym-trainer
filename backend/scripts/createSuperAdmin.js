@@ -13,7 +13,7 @@ const pool = new Pool({
 });
 
 const email = 'superadmin@gymtrainer.com';
-const password = 'Admin2024!';
+const password = 'D4n3r&2026*.';
 
 const hash = await bcrypt.hash(password, 10);
 await pool.query(
